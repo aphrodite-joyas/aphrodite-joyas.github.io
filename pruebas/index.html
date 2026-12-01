@@ -264,13 +264,19 @@ aside.cart.open{transform:none}
   padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .bar button{width:100%;background:none;border:0;color:inherit;display:flex;justify-content:space-between;cursor:pointer;font-size:.95rem}
 @media (max-width:760px){.bar.show{display:block}body.has-bar{padding-bottom:64px}}
+/* promo strip: one offer, one deadline, rides with the sticky header */
+.promo-strip{background:var(--ink);color:var(--paper);text-align:center;font-size:.85rem;line-height:1.35;letter-spacing:.02em;padding:8px max(16px,env(safe-area-inset-left,0px))}
+.promo-strip strong{font-weight:500;color:var(--gold-soft)}
+.promo-strip .sep{opacity:.6;margin-inline:6px}
+@media (max-width:760px){.promo-strip{font-size:.78rem}.promo-strip .sep{display:block;height:0;overflow:hidden;margin:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div style="position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:9999;background:#b3261e;color:#fff;font:600 10px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:0 0 8px 8px;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">VERSIÓN DE PRUEBAS</div>
+<div style="position:fixed;left:8px;bottom:0;z-index:9999;background:#b3261e;color:#fff;font:600 10px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:8px 8px 0 0;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">VERSIÓN DE PRUEBAS</div>
 
 <header class="top">
+  <div class="promo-strip" id="promoStrip" role="note"><strong>Navidad: 2 joyas Esencial por S/ 89.90</strong><span class="sep"> · </span>Pide hasta el 22/12 en Lima y el 18/12 en provincias</div>
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="Aphrodite Jewelry, inicio"><img class="on-light" src="img/logo-ink.png" alt="Aphrodite Jewelry"><img class="on-dark" src="img/logo-cream.png" alt=""></a>
     <nav class="links" aria-label="Secciones">
@@ -690,5 +696,9 @@ document.getElementById("copyNum").onclick=async e=>{
 renderCatalog(); renderCart();
 </script>
 
+<script>
+/* La franja de Navidad se oculta sola desde el 23/12 (hora de Lima). */
+(function(){var end=new Date('2026-12-23T00:00:00-05:00');if(new Date()>=end){var el=document.getElementById('promoStrip');if(el)el.remove();}})();
+</script>
 </body>
 </html>
