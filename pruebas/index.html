@@ -138,6 +138,20 @@ section{padding-block:64px}
 .card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
 .card:hover .ph img{transform:scale(1.04)}
 .badge{position:absolute;top:10px;left:10px;background:var(--paper);color:var(--gold);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--gold-soft)}
+.badge.best{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:-8px 0 26px;font-size:.88rem;color:var(--muted)}
+.trust b{color:var(--ink);font-weight:500}
+.note ul.pay{list-style:none;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px}
+.note .pay li{background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 14px;font-size:.9rem;font-weight:500}
+.note h3+ul,.note .pay{margin-bottom:6px}
+.note h3:not(:first-child){margin-top:20px}
+.note p{margin:0;font-size:.92rem}
+.reviews{background:var(--paper)}
+.reviews h2{font-size:clamp(1.9rem,3.6vw,2.6rem);margin:6px 0 22px}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.rv-grid button{border:0;padding:0;background:none;cursor:zoom-in}
+.rv-grid img{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;border:1px solid var(--line)}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .nphotos{position:absolute;right:10px;bottom:10px;background:color-mix(in srgb,var(--paper) 88%,transparent);color:var(--ink);font-size:.7rem;letter-spacing:.06em;padding:3px 8px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
 .nphotos svg{width:12px;height:12px}
 .card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
@@ -305,6 +319,7 @@ aside.cart.open{transform:none}
         </div>
         <div class="chips" role="group" aria-label="Filtrar por categoría" id="chips"></div>
       </div>
+      <p class="trust"><span>Pagas con <b>Yape, Plin o transferencia</b></span><span>Delivery en Lima <b>desde S/ 10</b></span><span>Envíos a <b>todo el Perú</b></span></p>
       <div id="catalog"></div>
     </div>
   </section>
@@ -325,6 +340,15 @@ aside.cart.open{transform:none}
     </div>
   </section>
 
+  <section class="reviews" id="resenas" hidden>
+    <div class="wrap">
+      <div class="eyebrow">Clientas felices</div>
+      <h2>Lo que dicen de Aphrodite</h2>
+      <div class="rv-grid" id="rvGrid"></div>
+      <div class="social" id="social"></div>
+    </div>
+  </section>
+
   <section class="how" id="pedido">
     <div class="wrap">
       <div>
@@ -334,7 +358,7 @@ aside.cart.open{transform:none}
           <li><span>Toca <b>Pedir por WhatsApp</b> en una joya, o agrega varias a <b>Mi pedido</b>.</span></li>
           <li><span>Envíanos el mensaje que se arma solo con tus joyas.</span></li>
           <li><span>Completa tus datos de envío.</span></li>
-          <li><span>Realiza el pago.</span></li>
+          <li><span>Realiza el pago por <b>Yape, Plin o transferencia</b>.</span></li>
           <li><span>¡Listo! Tu envío se programa para el siguiente día útil.</span></li>
         </ol>
         <div class="phone">
@@ -344,11 +368,13 @@ aside.cart.open{transform:none}
         </div>
       </div>
       <div class="note">
-        <h3>Ten en cuenta</h3>
+        <h3>Medios de pago</h3>
+        <ul class="pay"><li>Yape</li><li>Plin</li><li>Transferencia bancaria</li></ul>
+        <p>Te enviamos los datos para pagar al confirmar tu pedido por WhatsApp.</p>
+        <h3>Delivery</h3>
         <ul>
-          <li>Pedidos para Lima Metropolitana se agendan para el siguiente día útil.</li>
-          <li>Pedidos para provincias se envían los días miércoles y sábado.</li>
-          <li>El costo del delivery depende de la dirección de envío.</li>
+          <li><b>Lima Metropolitana:</b> desde S/ 10 hasta S/ 15, según tu distrito. Se agenda para el siguiente día útil.</li>
+          <li><b>Provincias:</b> llevamos tu pedido gratis a la agencia Shalom u Olva. El costo del envío de la agencia lo pagas tú. Se envía los días miércoles y sábado.</li>
         </ul>
       </div>
     </div>
@@ -372,7 +398,7 @@ aside.cart.open{transform:none}
       <label for="cName">Tu nombre<input id="cName" autocomplete="name" placeholder="Opcional"></label>
       <label for="cPlace">Distrito / ciudad<input id="cPlace" placeholder="Opcional"></label>
     </div>
-    <p class="small">El delivery se cotiza según tu dirección y se suma al total.</p>
+    <p class="small">Delivery en Lima desde S/ 10 a S/ 15 según tu distrito. Pagas con Yape, Plin o transferencia.</p>
     <a class="btn btn-wa big" id="sendCart" target="_blank" rel="noopener" aria-disabled="true"></a>
   </div>
 </aside>
@@ -425,39 +451,45 @@ const FOTOS = {
   "anillo-amphora":["anillo-amphora","anillo-amphora-2"]
 };
 const EMPAQUE_FOTOS = ["empaque-a","empaque-b","empaque-c"];
+// Joyas con etiqueta "Más vendido" (salen primero en su categoría)
+const MAS_VENDIDOS = ["collar-love","pendientes-victoria","pulsera-perla"];
+// Capturas de mensajes de clientas (archivos en img/, sin .jpg). La sección aparece sola cuando hay al menos una.
+const RESENAS = [];
+// Redes sociales: ["Instagram","https://instagram.com/..."]
+const REDES = [];
 const P = [
-  ["pendientes-aphrodite","Pendientes Aphrodite","aretes",52.40,"Largo: 4.9 cm"],
-  ["pendientes-gitana","Pendientes Gitana","aretes",52.40,""],
-  ["pendientes-victoria","Pendientes Victoria","aretes",47.60,""],
-  ["aretes-maris","Aretes Maris","aretes",60.80,"",1],
+  ["pendientes-aphrodite","Pendientes Aphrodite","aretes",54.90,"Largo: 4.9 cm"],
+  ["pendientes-gitana","Pendientes Gitana","aretes",54.90,""],
+  ["pendientes-victoria","Pendientes Victoria","aretes",49.90,""],
+  ["aretes-maris","Aretes Maris","aretes",59.90,"",1],
   ["aretes-nerina","Aretes Nerina","aretes",59.90,"",1],
   ["pendientes-luna","Pendientes Luna","aretes",61.90,"Con circones",1],
-  ["collar-love","Collar Love","collares",52.40,"Cadena: 44 cm + 5 cm"],
+  ["collar-love","Collar Love","collares",54.90,"Cadena: 44 cm + 5 cm"],
   ["collar-perla","Collar Perla","collares",68.90,"Cadena: 41 cm + 5 cm"],
   ["collar-arbol","Collar Árbol de la Vida","collares",61.90,"Cadena: 41 cm + 5 cm"],
-  ["collar-infinite","Collar Infinite Love","collares",50.00,"Tamaño: 42 cm + 4.5 cm"],
-  ["collar-aphrodite","Collar Aphrodite","collares",54.70,"Cadena: 40 cm + 5 cm"],
+  ["collar-infinite","Collar Infinite Love","collares",49.90,"Tamaño: 42 cm + 4.5 cm"],
+  ["collar-aphrodite","Collar Aphrodite","collares",54.90,"Cadena: 40 cm + 5 cm"],
   ["collar-sol","Collar Sol","collares",54.90,"Tamaño: 44 cm + 5 cm"],
   ["collar-mar","Collar Mar","collares",50.90,"Cadena: 38 cm + 5 cm"],
-  ["collar-petlover","Collar Pet Lover","collares",47.60,"Cadena: 42 cm + 4.5 cm"],
-  ["collar-amanecer","Collar Amanecer","collares",52.40,"Cadena: 40 cm + 5 cm"],
+  ["collar-petlover","Collar Pet Lover","collares",49.90,"Cadena: 42 cm + 4.5 cm"],
+  ["collar-amanecer","Collar Amanecer","collares",54.90,"Cadena: 40 cm + 5 cm"],
   ["collar-qori","Collar Qori","collares",53.90,"Tamaño: 40 cm + 5 cm"],
-  ["collar-luz-mama","Collar Luz de Mamá","collares",68.70,"40 cm + 5 cm · Dije mom y circones",1],
+  ["collar-luz-mama","Collar Luz de Mamá","collares",69.90,"40 cm + 5 cm · Dije mom y circones",1],
   ["collar-mom","Collar Mom","collares",57.90,"Tamaño: 45 cm + 5 cm",1],
-  ["pulsera-perla","Pulsera Perla","pulseras",50.00,"Tamaño: 15 cm + 3 cm"],
-  ["pulsera-flora","Pulsera Flora","pulseras",50.00,"Tamaño: 14 cm + 5 cm"],
-  ["pulsera-eterna","Pulsera Eterna","pulseras",62.00,"Tamaño: 16 cm + 5 cm"],
-  ["pulsera-bianca","Pulsera Bianca","pulseras",52.00,"Tamaño: 17 cm + 5 cm",1],
-  ["pulsera-arbol","Pulsera Árbol de la Vida","pulseras",60.50,"Tamaño: 16 cm + 5 cm"],
-  ["set-arbol","Set Árbol de la Vida","sets",110.00,"Collar + pulsera"],
+  ["pulsera-perla","Pulsera Perla","pulseras",49.90,"Tamaño: 15 cm + 3 cm"],
+  ["pulsera-flora","Pulsera Flora","pulseras",49.90,"Tamaño: 14 cm + 5 cm"],
+  ["pulsera-eterna","Pulsera Eterna","pulseras",59.90,"Tamaño: 16 cm + 5 cm"],
+  ["pulsera-bianca","Pulsera Bianca","pulseras",49.90,"Tamaño: 17 cm + 5 cm",1],
+  ["pulsera-arbol","Pulsera Árbol de la Vida","pulseras",59.90,"Tamaño: 16 cm + 5 cm"],
+  ["set-arbol","Set Árbol de la Vida","sets",109.90,"Collar + pulsera"],
   ["anillo-selene","Anillo Selene","anillos",47.90,"Ajustable"],
-  ["anillo-coralia","Anillo Coralia","anillos",59.00,"Ajustable",1],
+  ["anillo-coralia","Anillo Coralia","anillos",59.90,"Ajustable",1],
   ["anillo-ondina","Anillo Ondina","anillos",51.90,"Ajustable",1],
-  ["anillo-mom","Anillo MOM","anillos",69.40,"Ajustable · Con circones",1],
+  ["anillo-mom","Anillo MOM","anillos",69.90,"Ajustable · Con circones",1],
   ["anillo-amphora","Anillo Amphora","anillos",52.90,"Ajustable",1]
 ].map(([id,name,cat,price,meta,isNew])=>{
   const imgs=(FOTOS[id]||[id]).map(f=>`fotos/${f}.jpg`);
-  return {id,name,cat,price,meta,isNew:!!isNew,imgs,img:imgs[0]};
+  return {id,name,cat,price,meta,isNew:!!isNew,best:MAS_VENDIDOS.includes(id),imgs,img:imgs[0]};
 });
 const byId = Object.fromEntries(P.map(p=>[p.id,p]));
 
@@ -503,7 +535,7 @@ document.getElementById("navGift").addEventListener("click",()=>setFilter("empaq
 function card(p){
   const inCart = cart[p.id];
   return `<article class="card">
-    <button type="button" class="ph" data-view="${p.id}" aria-label="Ver fotos de ${p.name}"><img src="${p.img}" alt="${p.name} de acero 316L con baño de oro 18K, joya waterproof Aphrodite" loading="lazy">${p.isNew?'<span class="badge">Nuevo</span>':''}${p.imgs.length>1?`<span class="nphotos">${PHOTOS_ICON}${p.imgs.length} fotos</span>`:''}</button>
+    <button type="button" class="ph" data-view="${p.id}" aria-label="Ver fotos de ${p.name}"><img src="${p.img}" alt="${p.name} de acero 316L con baño de oro 18K, joya waterproof Aphrodite" loading="lazy">${p.best?'<span class="badge best">Más vendido</span>':p.isNew?'<span class="badge">Nuevo</span>':''}${p.imgs.length>1?`<span class="nphotos">${PHOTOS_ICON}${p.imgs.length} fotos</span>`:''}</button>
     <div class="body">
       <h4>${p.name}</h4>
       <div class="meta">${p.meta||"&nbsp;"}</div>
@@ -537,7 +569,7 @@ function renderCatalog(){
   const cats = filter==="todos" ? CATS : CATS.filter(c=>c.id===filter);
   document.getElementById("catalog").innerHTML = cats.map(c=>{
     if(c.gift) return giftBlock();
-    const items=P.filter(p=>p.cat===c.id);
+    const items=P.filter(p=>p.cat===c.id).sort((a,b)=>b.best-a.best);
     return `<div class="group"><div class="group-title"><h3>${c.name}</h3><span>${items.length} ${items.length===1?'pieza':'piezas'}</span></div>
       <div class="grid">${items.map(card).join("")}</div></div>`;
   }).join("") + (filter==="empaque"?"":`<p class="small" style="margin-top:28px">Todas las piezas: ${MAT}.</p>`);
@@ -551,6 +583,14 @@ document.getElementById("catalog").addEventListener("click",e=>{
   const id=b.dataset.add; cart[id]=(cart[id]||0)+1; save(); renderCart();
   b.classList.add("added"); b.textContent=`En tu pedido (${cart[id]})`;
 });
+
+/* ---------- reseñas y redes ---------- */
+if(RESENAS.length||REDES.length){
+  document.getElementById("resenas").hidden=false;
+  document.getElementById("rvGrid").innerHTML=RESENAS.map((f,i)=>`<button type="button" data-rv="${i}" aria-label="Ver mensaje de clienta"><img src="img/${f}.jpg" alt="Mensaje de una clienta feliz de Aphrodite" loading="lazy"></button>`).join("");
+  document.getElementById("social").innerHTML=REDES.map(([n,u])=>`<a class="btn btn-line" href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");
+  document.getElementById("rvGrid").addEventListener("click",e=>{const b=e.target.closest("[data-rv]");if(b)openViewer("Clientas felices",RESENAS.map(f=>`img/${f}.jpg`),+b.dataset.rv);});
+}
 
 /* ---------- photo viewer ---------- */
 const viewer=document.getElementById("viewer"), vTrack=document.getElementById("vTrack"), vDots=document.getElementById("vDots");
