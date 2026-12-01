@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aphrodite-joyas.github.io/sitemap.xml
