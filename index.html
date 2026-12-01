@@ -140,6 +140,8 @@ section{padding-block:64px}
 .card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
 .card:hover .ph img{transform:scale(1.04)}
 .badge{position:absolute;top:10px;left:10px;background:var(--paper);color:var(--gold);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--gold-soft)}
+.promo-tag{display:inline-block;vertical-align:middle;margin-left:8px;background:var(--sea);color:var(--sea-ink);font-family:var(--f-body);font-size:.7rem;font-weight:500;letter-spacing:.06em;padding:3px 8px;border-radius:999px;white-space:nowrap}
+@media (max-width:520px){.promo-tag{margin-left:0;margin-top:4px;display:table}}
 .badge.best{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:-8px 0 26px;font-size:.88rem;color:var(--muted)}
 .trust b{color:var(--ink);font-weight:500}
@@ -236,6 +238,11 @@ aside.cart.open{transform:none}
 .cart-f{border-top:1px solid var(--line);padding:16px 20px 20px;display:grid;gap:12px}
 .total{display:flex;justify-content:space-between;font-size:1.1rem;font-variant-numeric:tabular-nums}
 .total b{color:var(--gold);font-weight:500}
+.promo-lines:empty{display:none}
+.promo-lines{display:grid;gap:4px;margin-bottom:8px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.promo-lines .row{display:flex;justify-content:space-between;color:var(--muted)}
+.promo-lines .save{color:var(--sea-ink);background:var(--sea);border-radius:8px;padding:4px 10px}
+.promo-lines .hint{background:var(--gold-soft);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:.85rem;line-height:1.4}
 .cart-f label{font-size:.8rem;color:var(--muted);display:grid;gap:4px}
 .cart-f input{font:inherit;font-size:.95rem;padding:9px 10px;border:1px solid var(--line);background:var(--sand);color:var(--ink);border-radius:2px;width:100%}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -266,11 +273,17 @@ aside.cart.open{transform:none}
   padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .bar button{width:100%;background:none;border:0;color:inherit;display:flex;justify-content:space-between;cursor:pointer;font-size:.95rem}
 @media (max-width:760px){.bar.show{display:block}body.has-bar{padding-bottom:64px}}
+/* promo strip: one offer, one deadline, rides with the sticky header */
+.promo-strip{background:var(--ink);color:var(--paper);text-align:center;font-size:.85rem;line-height:1.35;letter-spacing:.02em;padding:8px max(16px,env(safe-area-inset-left,0px))}
+.promo-strip strong{font-weight:500;color:var(--gold-soft)}
+.promo-strip .sep{opacity:.6;margin-inline:6px}
+@media (max-width:760px){.promo-strip{font-size:.78rem}.promo-strip .sep{display:block;height:0;overflow:hidden;margin:0}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <header class="top">
+  <div class="promo-strip" id="promoStrip" role="note"><strong>Navidad: 2 joyas seleccionadas por S/ 89.90</strong><span class="sep"> · </span>Pide hasta el 22/12 en Lima y el 18/12 en provincias</div>
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="Aphrodite Jewelry, inicio"><img class="on-light" src="img/logo-ink.png" alt="Aphrodite Jewelry"><img class="on-dark" src="img/logo-cream.png" alt=""></a>
     <nav class="links" aria-label="Secciones">
@@ -393,6 +406,7 @@ aside.cart.open{transform:none}
   <div class="cart-h"><h2>Mi pedido</h2><button class="x" type="button" id="closeCart" aria-label="Cerrar">×</button></div>
   <div class="cart-items" id="cartItems"></div>
   <div class="cart-f">
+    <div class="promo-lines" id="promoLines"></div>
     <div class="total"><span>Total joyas</span><b id="cartTotal">S/ 0.00</b></div>
     <div class="fields">
       <label for="cName">Tu nombre<input id="cName" autocomplete="name" placeholder="Opcional"></label>
@@ -453,6 +467,8 @@ const FOTOS = {
 const EMPAQUE_FOTOS = ["empaque-a","empaque-b","empaque-c"];
 // Joyas con etiqueta "Más vendido" (salen primero en su categoría)
 const MAS_VENDIDOS = ["collar-love","pendientes-victoria","pulsera-perla"];
+// Joyas con el sello "2 x S/ 89.90" (promo de Navidad: 2 de estas por S/ 89.90)
+const PROMO_2X = ["collar-aphrodite","collar-petlover","collar-amanecer","collar-love","collar-infinite","pendientes-gitana","pendientes-victoria","pulsera-flora","pulsera-perla","anillo-selene"];
 // Capturas de mensajes de clientas (archivos en img/, sin .jpg). La sección aparece sola cuando hay al menos una.
 const RESENAS = [];
 // Redes sociales: ["Instagram","https://instagram.com/..."]
@@ -489,7 +505,7 @@ const P = [
   ["anillo-amphora","Anillo Amphora","anillos",52.90,"Ajustable",1]
 ].map(([id,name,cat,price,meta,isNew])=>{
   const imgs=(FOTOS[id]||[id]).map(f=>`fotos/${f}.jpg`);
-  return {id,name,cat,price,meta,isNew:!!isNew,best:MAS_VENDIDOS.includes(id),imgs,img:imgs[0]};
+  return {id,name,cat,price,meta,isNew:!!isNew,best:MAS_VENDIDOS.includes(id),promo2x:PROMO_2X.includes(id),imgs,img:imgs[0]};
 });
 const byId = Object.fromEntries(P.map(p=>[p.id,p]));
 
@@ -539,7 +555,7 @@ function card(p){
     <div class="body">
       <h4>${p.name}</h4>
       <div class="meta">${p.meta||"&nbsp;"}</div>
-      <div class="price">${soles(p.price)}</div>
+      <div class="price">${soles(p.price)}${p.promo2x?'<span class="promo-tag" title="Lleva 2 joyas con este sello por S/ 89.90">2 x S/ 89.90</span>':''}</div>
       <div class="acts">
         <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(`Hola Aphrodite ✨ Me interesa el ${p.name} (${soles(p.price)}). ¿Está disponible?`)}">${WA_ICON}Pedir por WhatsApp</a>
         <button type="button" class="btn btn-line${inCart?' added':''}" data-add="${p.id}">${inCart?`En tu pedido (${inCart})`:'Agregar al pedido'}</button>
@@ -640,11 +656,29 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape")closeCart();
 });
 
+/* Promo de Navidad: cada 2 joyas con sello cuestan S/ 89.90 (válida hasta el 31/12, hora de Lima).
+   Se juntan de a 2 empezando por las de mayor precio, así la clienta ahorra lo más posible. */
+const PROMO_PRECIO = 89.90, PROMO_FIN = new Date('2027-01-01T00:00:00-05:00');
+function cartTotals(){
+  const entries=Object.entries(cart);
+  const subtotal=entries.reduce((s,[id,q])=>s+byId[id].price*q,0);
+  let pairs=0, saving=0, leftover=0;
+  if(new Date()<PROMO_FIN){
+    const units=[]; entries.forEach(([id,q])=>{if(byId[id].promo2x)for(let i=0;i<q;i++)units.push(byId[id].price);});
+    units.sort((a,b)=>b-a);
+    for(let i=0;i+1<units.length;i+=2){const d=units[i]+units[i+1]-PROMO_PRECIO;if(d>0){pairs++;saving+=d;}}
+    leftover=units.length%2;
+  }
+  saving=Math.round(saving*100)/100;
+  return {subtotal,pairs,saving,leftover,total:Math.round((subtotal-saving)*100)/100};
+}
 function orderMessage(){
   const lines=Object.entries(cart).map(([id,q])=>{const p=byId[id];return `• ${q} x ${p.name} — ${soles(p.price*q)}`;});
-  const total=Object.entries(cart).reduce((s,[id,q])=>s+byId[id].price*q,0);
+  const t=cartTotals(), total=t.total;
   const name=document.getElementById("cName").value.trim(), place=document.getElementById("cPlace").value.trim();
-  let msg=`Hola Aphrodite ✨ Quiero hacer este pedido:\n\n${lines.join("\n")}\n\nTotal joyas: ${soles(total)}`;
+  let msg=`Hola Aphrodite ✨ Quiero hacer este pedido:\n\n${lines.join("\n")}\n\n`;
+  if(t.pairs) msg+=`Subtotal: ${soles(t.subtotal)}\nPromo Navidad 2 x S/ 89.90 (${t.pairs*2} joyas): −${soles(t.saving)}\n`;
+  msg+=`Total joyas: ${soles(total)}`;
   if(name) msg+=`\nNombre: ${name}`;
   if(place) msg+=`\nEnvío a: ${place}`;
   msg+=`\n\n¿Me confirman disponibilidad y costo de envío?`;
@@ -653,7 +687,11 @@ function orderMessage(){
 function renderCart(){
   const entries=Object.entries(cart);
   const count=entries.reduce((s,[,q])=>s+q,0);
-  const total=entries.reduce((s,[id,q])=>s+byId[id].price*q,0);
+  const t=cartTotals(), total=t.total;
+  let pl="";
+  if(t.pairs) pl+=`<div class="row"><span>Subtotal</span><span>${soles(t.subtotal)}</span></div><div class="row save"><span>Promo 2 x S/ 89.90</span><span>−${soles(t.saving)}</span></div>`;
+  if(t.leftover) pl+=`<div class="hint">Agrega 1 joya más con el sello <b>2 x S/ 89.90</b> y llévate las 2 por S/ 89.90.</div>`;
+  document.getElementById("promoLines").innerHTML=pl;
   document.getElementById("cartCount").textContent=count;
   document.getElementById("cartTotal").textContent=soles(total);
   document.getElementById("cartItems").innerHTML = entries.length ? entries.map(([id,q])=>{const p=byId[id];return `
@@ -690,5 +728,9 @@ document.getElementById("copyNum").onclick=async e=>{
 renderCatalog(); renderCart();
 </script>
 
+<script>
+/* La franja de Navidad se oculta sola desde el 23/12 (hora de Lima). */
+(function(){var end=new Date('2026-12-23T00:00:00-05:00');if(new Date()>=end){var el=document.getElementById('promoStrip');if(el)el.remove();}})();
+</script>
 </body>
 </html>
