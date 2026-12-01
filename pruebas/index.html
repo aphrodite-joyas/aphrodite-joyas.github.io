@@ -138,6 +138,8 @@ section{padding-block:64px}
 .card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
 .card:hover .ph img{transform:scale(1.04)}
 .badge{position:absolute;top:10px;left:10px;background:var(--paper);color:var(--gold);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--gold-soft)}
+.promo-tag{display:inline-block;vertical-align:middle;margin-left:8px;background:var(--sea);color:var(--sea-ink);font-family:var(--f-body);font-size:.7rem;font-weight:500;letter-spacing:.06em;padding:3px 8px;border-radius:999px;white-space:nowrap}
+@media (max-width:520px){.promo-tag{margin-left:0;margin-top:4px;display:table}}
 .badge.best{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:-8px 0 26px;font-size:.88rem;color:var(--muted)}
 .trust b{color:var(--ink);font-weight:500}
@@ -276,7 +278,7 @@ aside.cart.open{transform:none}
 <div style="position:fixed;left:8px;bottom:0;z-index:9999;background:#b3261e;color:#fff;font:600 10px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:8px 8px 0 0;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">VERSIÓN DE PRUEBAS</div>
 
 <header class="top">
-  <div class="promo-strip" id="promoStrip" role="note"><strong>Navidad: 2 joyas Esencial por S/ 89.90</strong><span class="sep"> · </span>Pide hasta el 22/12 en Lima y el 18/12 en provincias</div>
+  <div class="promo-strip" id="promoStrip" role="note"><strong>Navidad: 2 joyas seleccionadas por S/ 89.90</strong><span class="sep"> · </span>Pide hasta el 22/12 en Lima y el 18/12 en provincias</div>
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="Aphrodite Jewelry, inicio"><img class="on-light" src="img/logo-ink.png" alt="Aphrodite Jewelry"><img class="on-dark" src="img/logo-cream.png" alt=""></a>
     <nav class="links" aria-label="Secciones">
@@ -459,6 +461,8 @@ const FOTOS = {
 const EMPAQUE_FOTOS = ["empaque-a","empaque-b","empaque-c"];
 // Joyas con etiqueta "Más vendido" (salen primero en su categoría)
 const MAS_VENDIDOS = ["collar-love","pendientes-victoria","pulsera-perla"];
+// Joyas con el sello "2 x S/ 89.90" (promo de Navidad: 2 de estas por S/ 89.90)
+const PROMO_2X = ["collar-aphrodite","collar-petlover","collar-amanecer","collar-love","collar-infinite","pendientes-gitana","pendientes-victoria","pulsera-flora","pulsera-perla","anillo-selene"];
 // Capturas de mensajes de clientas (archivos en img/, sin .jpg). La sección aparece sola cuando hay al menos una.
 const RESENAS = [];
 // Redes sociales: ["Instagram","https://instagram.com/..."]
@@ -495,7 +499,7 @@ const P = [
   ["anillo-amphora","Anillo Amphora","anillos",52.90,"Ajustable",1]
 ].map(([id,name,cat,price,meta,isNew])=>{
   const imgs=(FOTOS[id]||[id]).map(f=>`fotos/${f}.jpg`);
-  return {id,name,cat,price,meta,isNew:!!isNew,best:MAS_VENDIDOS.includes(id),imgs,img:imgs[0]};
+  return {id,name,cat,price,meta,isNew:!!isNew,best:MAS_VENDIDOS.includes(id),promo2x:PROMO_2X.includes(id),imgs,img:imgs[0]};
 });
 const byId = Object.fromEntries(P.map(p=>[p.id,p]));
 
@@ -545,7 +549,7 @@ function card(p){
     <div class="body">
       <h4>${p.name}</h4>
       <div class="meta">${p.meta||"&nbsp;"}</div>
-      <div class="price">${soles(p.price)}</div>
+      <div class="price">${soles(p.price)}${p.promo2x?'<span class="promo-tag" title="Lleva 2 joyas con este sello por S/ 89.90">2 x S/ 89.90</span>':''}</div>
       <div class="acts">
         <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(`Hola Aphrodite ✨ Me interesa el ${p.name} (${soles(p.price)}). ¿Está disponible?`)}">${WA_ICON}Pedir por WhatsApp</a>
         <button type="button" class="btn btn-line${inCart?' added':''}" data-add="${p.id}">${inCart?`En tu pedido (${inCart})`:'Agregar al pedido'}</button>
