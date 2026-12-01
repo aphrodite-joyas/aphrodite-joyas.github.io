@@ -283,7 +283,7 @@ aside.cart.open{transform:none}
 <div style="position:fixed;left:8px;bottom:0;z-index:9999;background:#b3261e;color:#fff;font:600 10px/1 system-ui,sans-serif;letter-spacing:.08em;padding:4px 10px;border-radius:8px 8px 0 0;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">VERSIÓN DE PRUEBAS</div>
 
 <header class="top">
-  <div class="promo-strip" id="promoStrip" role="note"><strong>Navidad: 2 joyas seleccionadas por S/ 89.90</strong><span class="sep"> · </span>Pide hasta el 22/12 en Lima y el 18/12 en provincias</div>
+  <div class="promo-strip" id="promoStrip" role="note"><strong>Navidad: 2 joyas seleccionadas por S/ 89.90</strong><span class="sep"> · </span>Promoción válida hasta el 22/12 · Envíos a todo el Perú</div>
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="Aphrodite Jewelry, inicio"><img class="on-light" src="img/logo-ink.png" alt="Aphrodite Jewelry"><img class="on-dark" src="img/logo-cream.png" alt=""></a>
     <nav class="links" aria-label="Secciones">
@@ -656,9 +656,9 @@ document.addEventListener("keydown",e=>{
   if(e.key==="Escape")closeCart();
 });
 
-/* Promo de Navidad: cada 2 joyas con sello cuestan S/ 89.90 (válida hasta el 31/12, hora de Lima).
+/* Promo de Navidad: cada 2 joyas con sello cuestan S/ 89.90 (válida hasta el 22/12, hora de Lima).
    Se juntan de a 2 empezando por las de mayor precio, así la clienta ahorra lo más posible. */
-const PROMO_PRECIO = 89.90, PROMO_FIN = new Date('2027-01-01T00:00:00-05:00');
+const PROMO_PRECIO = 89.90, PROMO_FIN = new Date('2026-12-23T00:00:00-05:00');
 function cartTotals(){
   const entries=Object.entries(cart);
   const subtotal=entries.reduce((s,[id,q])=>s+byId[id].price*q,0);
