@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aphrodite Joyería | Joyas waterproof e hipoalergénicas en Lima, Perú</title>
-<meta name="description" content="Joyería waterproof e hipoalergénica en Lima, Perú: collares, aretes, pulseras y anillos de acero 316L con baño de oro 18K. Ideales para regalo. Pide por WhatsApp.">
+<meta name="description" content="Joyería waterproof e hipoalergénica en Lima, Perú: collares, aretes, pulseras y anillos de acero 316L con enchape en oro 18K. Ideales para regalo. Pide por WhatsApp.">
 <link rel="canonical" href="https://aphrodite-joyas.github.io/">
 <meta name="theme-color" content="#3b2a22">
 <meta property="og:type" content="website">
@@ -32,7 +32,7 @@
   "@id": "https://aphrodite-joyas.github.io/#tienda",
   "name": "Aphrodite Joyería",
   "alternateName": "Aphrodite Jewelry",
-  "description": "Joyería waterproof e hipoalergénica: acero inoxidable 316L con baño de oro 18K PVD. Collares, aretes, pulseras, anillos y sets listos para regalar. Pedidos por WhatsApp con envío a todo el Perú.",
+  "description": "Joyería waterproof e hipoalergénica: acero inoxidable 316L con enchape en oro 18K PVD. Collares, aretes, pulseras, anillos y sets listos para regalar. Pedidos por WhatsApp con envío a todo el Perú.",
   "slogan": "Belleza que perdura",
   "url": "https://aphrodite-joyas.github.io/",
   "logo": "https://aphrodite-joyas.github.io/img/logo-ink.png",
@@ -300,8 +300,8 @@ aside.cart.open{transform:none}
 </header>
 
 <main id="inicio">
-  <h1 class="sr-only">Aphrodite Joyería: joyas waterproof e hipoalergénicas de acero 316L con baño de oro 18K en Lima, Perú</h1>
-  <div class="hero"><img src="img/banner.jpg" alt="Collares y pulseras Aphrodite bañados en oro, con el lema belleza que perdura"></div>
+  <h1 class="sr-only">Aphrodite Joyería: joyas waterproof e hipoalergénicas de acero 316L con enchape en oro 18K en Lima, Perú</h1>
+  <div class="hero"><img src="img/banner.jpg" alt="Collares y pulseras Aphrodite enchapados en oro, con el lema belleza que perdura"></div>
   <div class="promise">
     <div class="wrap">
       <div class="pr">
@@ -342,13 +342,13 @@ aside.cart.open{transform:none}
       <div>
         <div class="eyebrow">¿Quiénes somos?</div>
         <h2>Nace del encuentro entre el mar y la feminidad eterna</h2>
-        <p>Inspirada en la diosa del amor y la belleza, nuestra joyería celebra a la mujer libre, fuerte y luminosa. Cada pieza está diseñada para acompañarte todos los días sin perder su brillo. Usamos acero inoxidable 316L con baño en oro PVD de 18K: joyas waterproof, resistentes y duraderas, pensadas para moverse contigo bajo el sol, el mar y el ritmo de tu vida.</p>
+        <p>Inspirada en la diosa del amor y la belleza, nuestra joyería celebra a la mujer libre, fuerte y luminosa. Cada pieza está diseñada para acompañarte todos los días sin perder su brillo. Usamos acero inoxidable 316L con enchape en oro 18K PVD: joyas waterproof, resistentes y duraderas, pensadas para moverse contigo bajo el sol, el mar y el ritmo de tu vida.</p>
         <p>Nuestros tonos evocan la calma del océano, la pureza de las perlas y la calidez de la arena.</p>
         <p class="script">un ritual de amor propio</p>
       </div>
       <div class="pack">
-        <img src="fotos/pendientes-gitana-1.jpg" alt="Pendientes Gitana bañados en oro 18K sobre arena">
-        <img src="fotos/collar-qori-2.jpg" alt="Collar Qori de acero bañado en oro 18K, puesto">
+        <img src="fotos/pendientes-gitana-1.jpg" alt="Pendientes Gitana enchapados en oro 18K sobre arena">
+        <img src="fotos/collar-qori-2.jpg" alt="Collar Qori de acero enchapado en oro 18K, puesto">
       </div>
     </div>
   </section>
@@ -515,8 +515,8 @@ const byId = Object.fromEntries(P.map(p=>[p.id,p]));
   const ld = {"@context":"https://schema.org","@type":"ItemList","name":"Catálogo de joyas Aphrodite",
     "itemListElement":P.filter(p=>p.cat!=="empaque").map((p,i)=>({"@type":"ListItem","position":i+1,"item":{
       "@type":"Product","name":p.name,"image":p.imgs.map(s=>base+s),"brand":{"@type":"Brand","name":"Aphrodite"},
-      "category":(CATS.find(c=>c.id===p.cat)||{}).name,"material":"Acero inoxidable 316L con baño de oro 18K PVD",
-      "description":`${p.name} de acero inoxidable 316L con baño de oro 18K PVD. Waterproof e hipoalergénico.${p.meta?" "+p.meta+".":""}`,
+      "category":(CATS.find(c=>c.id===p.cat)||{}).name,"material":"Acero inoxidable 316L con enchape en oro 18K PVD",
+      "description":`${p.name} de acero inoxidable 316L con enchape en oro 18K PVD. Waterproof e hipoalergénico.${p.meta?" "+p.meta+".":""}`,
       "offers":{"@type":"Offer","price":p.price.toFixed(2),"priceCurrency":"PEN","availability":"https://schema.org/InStock","url":base+"#catalogo",
         "seller":{"@id":base+"#tienda"}}}}))};
   const s=document.createElement("script"); s.type="application/ld+json"; s.textContent=JSON.stringify(ld); document.head.appendChild(s);
@@ -551,7 +551,7 @@ document.getElementById("navGift").addEventListener("click",()=>setFilter("empaq
 function card(p){
   const inCart = cart[p.id];
   return `<article class="card">
-    <button type="button" class="ph" data-view="${p.id}" aria-label="Ver fotos de ${p.name}"><img src="${p.img}" alt="${p.name} de acero 316L con baño de oro 18K, joya waterproof Aphrodite" loading="lazy">${p.best?'<span class="badge best">Más vendido</span>':p.isNew?'<span class="badge">Nuevo</span>':''}${p.imgs.length>1?`<span class="nphotos">${PHOTOS_ICON}${p.imgs.length} fotos</span>`:''}</button>
+    <button type="button" class="ph" data-view="${p.id}" aria-label="Ver fotos de ${p.name}"><img src="${p.img}" alt="${p.name} de acero 316L con enchape en oro 18K, joya waterproof Aphrodite" loading="lazy">${p.best?'<span class="badge best">Más vendido</span>':p.isNew?'<span class="badge">Nuevo</span>':''}${p.imgs.length>1?`<span class="nphotos">${PHOTOS_ICON}${p.imgs.length} fotos</span>`:''}</button>
     <div class="body">
       <h4>${p.name}</h4>
       <div class="meta">${p.meta||"&nbsp;"}</div>
